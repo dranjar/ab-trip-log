@@ -1,5 +1,5 @@
-// AB Trip Log service worker — versi 713202f0ed (berubah otomatis tiap index.html berubah)
-const CACHE='ab-trip-log-713202f0ed', FILES=["./", "index.html", "manifest.webmanifest", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
+// AB Trip Log service worker — versi a909eee90f (berubah otomatis tiap index.html berubah)
+const CACHE='ab-trip-log-a909eee90f', FILES=["./", "index.html", "manifest.webmanifest", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(u=>new Request(u,{cache:'reload'})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('ab-trip-log-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 // halaman: coba internet dulu (agar pembaruan cepat masuk); offline, server error, atau lebih dari 4 detik -> pakai simpanan

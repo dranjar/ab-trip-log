@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-8YpnDHE9NBISFZbvSedUQBgn0EAMPY1yTgETSFZlN5U=' 'sha256-hiFrx551dnkDx744lDBHzwO+izb46Z8Bt2ar2d3X0iQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-iddgffhSWMqRKCAdr7EFmLvI04nBMs7WVcpFDXlKPdI=' 'sha256-hiFrx551dnkDx744lDBHzwO+izb46Z8Bt2ar2d3X0iQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#050913">
@@ -64,7 +64,7 @@ nav button.on{color:var(--pri);background:rgba(0,224,255,.1)}
 @media(min-width:640px){#modal{place-items:center}#modal form{border-radius:22px}}
 #modal h2{margin:0 0 14px;font-size:19px}
 .f{display:block;margin-bottom:13px}.f>span{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:5px}.f i{color:var(--danger);font-style:normal}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tm{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.tm .in{padding:10px 4px;text-align:center;text-align-last:center;appearance:none;-webkit-appearance:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tm{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tm .in{padding:10px 4px;text-align:center;text-align-last:center;appearance:none;-webkit-appearance:none}
 .sw{display:flex;gap:12px;align-items:center;min-height:44px;margin-bottom:10px;font-weight:600}.sw input{width:22px;height:22px;accent-color:var(--pri)}
 .foot{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin-top:8px}
 #toast{position:fixed;z-index:40;left:50%;top:calc(env(safe-area-inset-top) + 74px);transform:translateX(-50%);max-width:92vw;background:#0c1830;border:1px solid var(--pri);border-radius:14px;padding:11px 18px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}#toast.bad{border-color:var(--danger)}
@@ -173,7 +173,6 @@ const jget=k=>{try{return JSON.parse(get(k))}catch(e){return null}};
 /* ===== tanggal & jam ===== */
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>iso(new Date()),dmy=s=>s.slice(8)+'/'+s.slice(5,7)+'/'+s.slice(0,4);
 const dtxt=s=>+s.slice(8)+' '+MON[li][+s.slice(5,7)-1]+' '+s.slice(0,4),mtxt=m=>MON[li][+m.slice(5)-1]+' '+m.slice(0,4),addM=(m,n)=>{const d=new Date(+m.slice(0,4),+m.slice(5,7)-1+n,1);return iso(d).slice(0,7)};
-const t12=t=>t?(+t.slice(0,2)%12||12)+t.slice(2)+(+t.slice(0,2)<12?' AM':' PM'):'';
 const mins=t=>+t.slice(0,2)*60+ +t.slice(3),hours=t=>t.start&&t.end?((mins(t.end)-mins(t.start)+1440)%1440)/60:0,hn=h=>String(Math.round(h*100)/100);
 const norm=s=>String(s??'').trim().replace(/\s+/g,' ').toLowerCase(),uid=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join('');
 /* ===== keadaan ===== */
@@ -247,12 +246,12 @@ function rTrips(){const sel=$('selCrew'),cv=sel.value;sel.classList.toggle('hidd
 function card(t,n){const can=isA()||(isC()&&!t.pend&&t.edits<1),h=hours(t);
   return`<article class="trip"><div class="top"><span class="no">${n}</span><b>${esc(t.vessel)}</b></div>${isC()?'':`<div><span class="tag c">${esc(t.name)}</span></div>`}
   <div class="m"><strong>${dtxt(t.date)}</strong>${t.supplier?' · '+esc(t.supplier):''} · Boat <strong>${esc(t.boat)}</strong></div>
-  ${t.start||t.end?`<div class="m">${T('ot')}: <strong>${t12(t.start)||'?'} – ${t12(t.end)||'?'}</strong>${h?` (${T('hrs',hn(h))})`:''}${t.amount?` · <strong>$ ${esc(t.amount)}</strong>`:''}</div>`:t.amount?`<div class="m"><strong>$ ${esc(t.amount)}</strong></div>`:''}
+  ${t.start||t.end?`<div class="m">${T('ot')}: <strong>${t.start||'?'} – ${t.end||'?'}</strong>${h?` (${T('hrs',hn(h))})`:''}${t.amount?` · <strong>$ ${esc(t.amount)}</strong>`:''}</div>`:t.amount?`<div class="m"><strong>$ ${esc(t.amount)}</strong></div>`:''}
   ${S.me.role==='office'?'':`<div>${t.pend?`<span class="tag w">${T('pend')}</span>`:t.edits?`<span class="tag">${T('edited')}</span>`:`<span class="tag ok">${T('canEdit')}</span>`}</div>`}
   ${can?`<div class="act"><button class="btn s" data-a="edit" data-id="${esc(t.id)}">${T('edit')}</button>${isA()?`${t.edits?`<button class="btn s" data-a="unlock" data-id="${esc(t.id)}">${T('unlock')}</button>`:''}<button class="btn s d" data-a="del" data-id="${esc(t.id)}">${T('del')}</button>`:''}</div>`:''}</article>`}
 /* ===== formulir klaim (mengikuti formulir kertas) ===== */
 function claim(name,m,l){const n=Math.max(1,Math.ceil(l.length/31)),cell=(s,k)=>`<span class="x${String(s).length>k?' s':''}">${esc(s)}</span>`,tot=sum(l);let o='';
-  for(let p=0;p<n;p++){let r='';for(let i=0;i<31;i++){const t=l[p*31+i];r+=`<tr><td class="n">${p*31+i+1}</td>`+(t?`<td>${dmy(t.date)}</td><td class="v">${cell(t.vessel,42)}</td><td>${cell(t.supplier,12)}</td><td>${cell(t.boat,10)}</td><td>${t12(t.start)}</td><td>${t12(t.end)}</td><td>${esc(t.amount)}</td>`:'<td></td>'.repeat(7))+'</tr>'}
+  for(let p=0;p<n;p++){let r='';for(let i=0;i<31;i++){const t=l[p*31+i];r+=`<tr><td class="n">${p*31+i+1}</td>`+(t?`<td>${dmy(t.date)}</td><td class="v">${cell(t.vessel,42)}</td><td>${cell(t.supplier,12)}</td><td>${cell(t.boat,10)}</td><td>${t.start}</td><td>${t.end}</td><td>${esc(t.amount)}</td>`:'<td></td>'.repeat(7))+'</tr>'}
     o+=`<div class="sheet"><h1>INCENTIVE &amp; OVERTIME CLAIM FORM (WCP)</h1><table class="h"><colgroup><col style="width:24.5%"><col style="width:46.5%"><col></colgroup><tr><td class="w">WCP</td><td>NAME:<b>${esc(name)}</b></td><td>MONTH:${n>1?` (page ${p+1}/${n})`:''}<b>${m?FULL(m):''}</b></td></tr></table>
     <table class="g"><colgroup><col style="width:3.6%"><col style="width:11%"><col style="width:33.4%"><col style="width:12%"><col style="width:11%"><col style="width:10.4%"><col style="width:10.4%"><col></colgroup><tr class="a"><th colspan="5">INCENTIVE - FOLLOW BOAT</th><th colspan="3">OVERTIME CLAIM</th></tr><tr class="c"><th colspan="2">DATE</th><th>VESSEL NAME</th><th>SUPPLIER NAME</th><th>BOAT NO.</th><th>TIME START</th><th>TIME ENDS</th><th>$</th></tr>${r}
     <tr class="tot"><td class="no" colspan="3"></td><td colspan="2">TOTAL TRIPS:<b>${name?l.length:''}</b></td><td colspan="3">TOTAL:<b>${tot?'$ '+tot.toFixed(2):''}</b></td></tr></table><div class="of">OFFICE USE:</div></div>`}
@@ -275,12 +274,12 @@ function rSet(){if($('pSet').contains(document.activeElement)&&document.activeEl
   $('pSet').innerHTML=(oldN&&isC()?`<div class="card warnb"><h2>${T('oldT')}</h2><p>${T('oldN',oldN)}</p><button class="btn p" data-a="old">${T('oldGo')}</button></div>`:'')+
   (isA()?`<form class="card" id="fRate"><h2>${T('rate')}</h2><div class="row"><input class="in g" id="rate" inputmode="decimal" maxlength="9" value="${S.rate||''}" aria-label="${T('rate')}"><button class="btn p">${T('save')}</button></div><p class="mut">${T('rateNote')}</p><button type="button" class="btn s" data-a="recalc" ${S.rate?'':'disabled'}>${T('recalc',mtxt(month))}</button></form>`:'')+
   (oldAll?`<div class="card"><h2>${T('oldT')}</h2><button class="btn" data-a="doc">${T('docBtn',oldAll)}</button></div>`:'')+
-  `<div class="card"><h2>${T('lang')}</h2><div class="seg">${langs()}</div></div><div class="card"><h2>${T('me')}</h2><p>${esc(S.me.name)} · ${roleT(S.me.role)}</p><div class="row"><button class="btn" data-a="pw">${T('chPw')}</button><button class="btn d" data-a="out">${T('logout')}</button></div></div><p class="mut" style="text-align:center">AB Trip Log 2.2.2</p>`}
+  `<div class="card"><h2>${T('lang')}</h2><div class="seg">${langs()}</div></div><div class="card"><h2>${T('me')}</h2><p>${esc(S.me.name)} · ${roleT(S.me.role)}</p><div class="row"><button class="btn" data-a="pw">${T('chPw')}</button><button class="btn d" data-a="out">${T('logout')}</button></div></div><p class="mut" style="text-align:center">AB Trip Log 2.2.3</p>`}
 /* ===== isian trip ===== */
 const opt=(v,t,s)=>`<option value="${v}"${v===s?' selected':''}>${t}</option>`;
-function timeSel(id,t){const h=t?String(+t.slice(0,2)%12||12):'',m=t?t.slice(3):'',a=t?(+t.slice(0,2)<12?'AM':'PM'):'PM',ms=[...Array(12)].map((_,i)=>pad(i*5));if(m&&!ms.includes(m))ms.push(m);
-  return`<div class="tm" id="${id}"><select class="in" aria-label="hour">${opt('','--',h)}${[...Array(12)].map((_,i)=>opt(String(i+1),i+1,h)).join('')}</select><select class="in" aria-label="minute">${ms.sort().map(x=>opt(x,x,m||'00')).join('')}</select><select class="in" aria-label="AM/PM">${opt('AM','AM',a)}${opt('PM','PM',a)}</select></div>`}
-const timeVal=id=>{const[h,m,a]=[...$(id).children].map(s=>s.value);return h?pad(+h%12+(a==='PM'?12:0))+':'+m:''};
+function timeSel(id,t){const h=t?t.slice(0,2):'',m=t?t.slice(3):'',ms=[...Array(12)].map((_,i)=>pad(i*5));if(m&&!ms.includes(m))ms.push(m);
+  return`<div class="tm" id="${id}"><select class="in" aria-label="hour">${opt('','--',h)}${[...Array(24)].map((_,i)=>opt(pad(i),pad(i),h)).join('')}</select><select class="in" aria-label="minute">${ms.sort().map(x=>opt(x,x,m||'00')).join('')}</select></div>`}
+const timeVal=id=>{const[h,m]=[...$(id).children].map(s=>s.value);return h?h+':'+m:''};
 let undo=null;
 function openM(html){undo=document.activeElement;$('modal').innerHTML=html;$('modal').classList.remove('hidden');$('app').inert=true;document.body.style.overflow='hidden'}
 function closeM(){$('modal').classList.add('hidden');$('modal').innerHTML='';$('app').inert=false;document.body.style.overflow='';if(undo&&undo.isConnected)undo.focus();undo=null}
@@ -352,7 +351,7 @@ function zip(files){const te=new TextEncoder(),parts=[],cen=[];let off=0,cs=0;fo
   const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,cen.length,true);e.setUint16(10,cen.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);return new Blob([...parts,...cen,e.buffer],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
 function docx(l){const x=s=>String(s??'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g,'').replace(/\s+/g,' ').trim().replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),run=(s,b,z)=>`<w:r><w:rPr>${b?'<w:b/>':''}<w:sz w:val="${z}"/></w:rPr><w:t xml:space="preserve">${x(s)}</w:t></w:r>`,para=(s,b,z)=>`<w:p><w:pPr><w:spacing w:before="20" w:after="20"/></w:pPr>${run(s,b,z)}</w:p>`;
   const W=[600,1350,2000,2900,1700,1500,1500,1200,1200,1448],row=(c,h)=>`<w:tr><w:trPr><w:cantSplit/>${h?'<w:tblHeader/>':''}</w:trPr>${c.map((v,i)=>`<w:tc><w:tcPr><w:tcW w:w="${W[i]}" w:type="dxa"/>${h?'<w:shd w:val="clear" w:color="auto" w:fill="D9E8F5"/>':''}</w:tcPr>${para(v,h,19)}</w:tc>`).join('')}</w:tr>`,bd=['top','left','bottom','right','insideH','insideV'].map(k=>`<w:${k} w:val="single" w:sz="4" w:space="0" w:color="444444"/>`).join('');
-  l=l.slice().sort((a,b)=>(String(a.date)+(a.depart||'')).localeCompare(String(b.date)+(b.depart||'')));const tm=v=>hm(v)?t12(v):v||'';
+  l=l.slice().sort((a,b)=>(String(a.date)+(a.depart||'')).localeCompare(String(b.date)+(b.depart||'')));const tm=v=>v||'';
   const body=para('AB TRIP LOG - OLD RECORDS',1,30)+para(`Total trips: ${l.length}     Saved: ${dmy(today())}`,0,20)+`<w:tbl><w:tblPr><w:tblW w:w="${W.reduce((a,b)=>a+b)}" w:type="dxa"/><w:tblBorders>${bd}</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${W.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${row(['No.','Date','Name','Vessel Name','Boat No.','From','To','Time Start','Time Ends','Remark'],1)}${l.map((t,i)=>row([i+1,/^\d{4}-\d\d-\d\d$/.test(t.date)?dmy(t.date):t.date,t.abName,t.vessel,t.boat,t.from,t.to,tm(t.depart),tm(t.ret),t.remark])).join('')}</w:tbl>`+para('',0,20);
   const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',O='http://schemas.openxmlformats.org/';
   return zip([['[Content_Types].xml',X+`<Types xmlns="${O}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`],
