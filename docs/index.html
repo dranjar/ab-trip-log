@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-iddgffhSWMqRKCAdr7EFmLvI04nBMs7WVcpFDXlKPdI=' 'sha256-hiFrx551dnkDx744lDBHzwO+izb46Z8Bt2ar2d3X0iQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ux3hyTU8rlmrl53Ozb3Le1sc0GHmj4ee4xEzRAqenak=' 'sha256-hiFrx551dnkDx744lDBHzwO+izb46Z8Bt2ar2d3X0iQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#050913">
@@ -140,7 +140,7 @@ crew:['Crew','Crew','ক্রু'],allCrew:['Semua crew','All crew','সব ক
 totTrips:['Total trip','Total trips','মোট ট্রিপ'],totHours:['Jam lembur','Overtime hours','ওভারটাইম ঘণ্টা'],totPay:['Total $','Total $','মোট $'],
 noTrips:['Belum ada trip di bulan ini.','No trips this month.','এই মাসে কোনো ট্রিপ নেই।'],noFind:['Tidak ada yang cocok.','Nothing matches.','কিছু পাওয়া যায়নি।'],found:['Hasil dari semua bulan','Results from all months','সব মাসের ফলাফল'],
 addTrip:['Isi trip','Add trip','ট্রিপ যোগ'],editTrip:['Edit trip','Edit trip','ট্রিপ সম্পাদনা'],addUser:['Tambah akun','Add account','অ্যাকাউন্ট যোগ'],editUser:['Edit akun','Edit account','অ্যাকাউন্ট সম্পাদনা'],
-date:['Tanggal','Date','তারিখ'],month:['Bulan (otomatis)','Month (automatic)','মাস (স্বয়ংক্রিয়)'],vessel:['Nama kapal (vessel)','Vessel name','জাহাজের নাম'],supplier:['Supplier (tidak wajib)','Supplier (optional)','সাপ্লায়ার (ঐচ্ছিক)'],boat:['No. boat','Boat no.','বোট নম্বর'],
+date:['Tanggal','Date','তারিখ'],month:['Bulan (otomatis)','Month (automatic)','মাস (স্বয়ংক্রিয়)'],vessel:['Nama kapal (vessel)','Vessel name','জাহাজের নাম'],supplier:['Supplier (tidak wajib)','Supplier (optional)','সাপ্লায়ার (ঐচ্ছিক)'],boat:['No. boat','Boat no.','বোট নম্বর'],from:['Dari (from)','From','কোথা থেকে (From)'],to:['Ke (to)','To','কোথায় (To)'],voucher:['Voucher','Voucher','ভাউচার'],kind:['Jenis trip','Trip type','ট্রিপের ধরন'],
 otHint:['Kosongkan bila tidak ada lembur.','Leave empty if there is no overtime.','ওভারটাইম না থাকলে খালি রাখুন।'],start:['Jam start (lembur)','Time start (overtime)','শুরুর সময় (ওভারটাইম)'],end:['Jam ends (lembur)','Time ends (overtime)','শেষ সময় (ওভারটাইম)'],ot:['Lembur','Overtime','ওভারটাইম'],hrs:['{0} jam','{0} h','{0} ঘণ্টা'],
 manual:['Isi $ sendiri (tidak dihitung otomatis)','Enter $ by hand (not calculated)','$ নিজে লিখুন'],save:['Simpan','Save','সংরক্ষণ'],cancel:['Batal','Cancel','বাতিল'],edit:['Edit','Edit','সম্পাদনা'],del:['Hapus','Delete','মুছুন'],
 once:['Trip ini hanya bisa diedit 1 kali. Periksa lagi sebelum menyimpan.','This trip can be edited only once. Check it before saving.','এই ট্রিপ মাত্র ১ বার সম্পাদনা করা যাবে। সংরক্ষণের আগে দেখে নিন।'],canEdit:['Bisa diedit 1 kali','Can be edited once','১ বার সম্পাদনা করা যাবে'],edited:['Sudah diedit','Already edited','সম্পাদনা শেষ'],
@@ -223,7 +223,7 @@ const key=t=>t.uid||'n:'+norm(t.name),ofMonth=(k,m)=>trips().filter(t=>t.date.sl
 const nums=all=>{const c={},n={};for(const t of all){const k=key(t)+t.date.slice(0,7);n[t.id]=c[k]=(c[k]||0)+1}return n};
 function crews(){const m=new Map();(S.crew||[]).forEach(u=>m.set(u.id,u.name));if(S.users)S.users.filter(u=>u.role==='crew').forEach(u=>m.set(u.id,u.name));trips().forEach(t=>m.has(key(t))||m.set(key(t),t.name));return[...m].sort((a,b)=>a[1].localeCompare(b[1]))}
 const sum=l=>l.reduce((a,t)=>a+(+t.amount||0),0);
-const hit=(t,q)=>{const h=norm([t.vessel,t.supplier,t.boat,isC()?'':t.name,t.date,dmy(t.date),dtxt(t.date)].join(' '));return norm(q).split(' ').every(w=>h.includes(w))};
+const hit=(t,q)=>{const h=norm([t.vessel,t.supplier,t.boat,isC()?'':t.name,t.from,t.to,t.voucher,t.kind,t.date,dmy(t.date),dtxt(t.date)].join(' '));return norm(q).split(' ').every(w=>h.includes(w))};
 /* ===== tampilan ===== */
 function statics(){document.documentElement.lang=LN[li];document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=T(e.dataset.ph));document.querySelectorAll('[data-al]').forEach(e=>e.setAttribute('aria-label',T(e.dataset.al)));
   if(oldAll)$('bOldDoc').textContent=T('docBtn',oldAll);
@@ -246,6 +246,7 @@ function rTrips(){const sel=$('selCrew'),cv=sel.value;sel.classList.toggle('hidd
 function card(t,n){const can=isA()||(isC()&&!t.pend&&t.edits<1),h=hours(t);
   return`<article class="trip"><div class="top"><span class="no">${n}</span><b>${esc(t.vessel)}</b></div>${isC()?'':`<div><span class="tag c">${esc(t.name)}</span></div>`}
   <div class="m"><strong>${dtxt(t.date)}</strong>${t.supplier?' · '+esc(t.supplier):''} · Boat <strong>${esc(t.boat)}</strong></div>
+  ${t.from||t.to?`<div class="m"><strong>${esc(t.from||'?')} → ${esc(t.to||'?')}</strong></div>`:''}${t.voucher||t.kind?`<div>${[t.voucher,t.kind].filter(Boolean).map(x=>`<span class="tag c">${esc(x)}</span>`).join(' ')}</div>`:''}
   ${t.start||t.end?`<div class="m">${T('ot')}: <strong>${t.start||'?'} – ${t.end||'?'}</strong>${h?` (${T('hrs',hn(h))})`:''}${t.amount?` · <strong>$ ${esc(t.amount)}</strong>`:''}</div>`:t.amount?`<div class="m"><strong>$ ${esc(t.amount)}</strong></div>`:''}
   ${S.me.role==='office'?'':`<div>${t.pend?`<span class="tag w">${T('pend')}</span>`:t.edits?`<span class="tag">${T('edited')}</span>`:`<span class="tag ok">${T('canEdit')}</span>`}</div>`}
   ${can?`<div class="act"><button class="btn s" data-a="edit" data-id="${esc(t.id)}">${T('edit')}</button>${isA()?`${t.edits?`<button class="btn s" data-a="unlock" data-id="${esc(t.id)}">${T('unlock')}</button>`:''}<button class="btn s d" data-a="del" data-id="${esc(t.id)}">${T('del')}</button>`:''}</div>`:''}</article>`}
@@ -274,8 +275,9 @@ function rSet(){if($('pSet').contains(document.activeElement)&&document.activeEl
   $('pSet').innerHTML=(oldN&&isC()?`<div class="card warnb"><h2>${T('oldT')}</h2><p>${T('oldN',oldN)}</p><button class="btn p" data-a="old">${T('oldGo')}</button></div>`:'')+
   (isA()?`<form class="card" id="fRate"><h2>${T('rate')}</h2><div class="row"><input class="in g" id="rate" inputmode="decimal" maxlength="9" value="${S.rate||''}" aria-label="${T('rate')}"><button class="btn p">${T('save')}</button></div><p class="mut">${T('rateNote')}</p><button type="button" class="btn s" data-a="recalc" ${S.rate?'':'disabled'}>${T('recalc',mtxt(month))}</button></form>`:'')+
   (oldAll?`<div class="card"><h2>${T('oldT')}</h2><button class="btn" data-a="doc">${T('docBtn',oldAll)}</button></div>`:'')+
-  `<div class="card"><h2>${T('lang')}</h2><div class="seg">${langs()}</div></div><div class="card"><h2>${T('me')}</h2><p>${esc(S.me.name)} · ${roleT(S.me.role)}</p><div class="row"><button class="btn" data-a="pw">${T('chPw')}</button><button class="btn d" data-a="out">${T('logout')}</button></div></div><p class="mut" style="text-align:center">AB Trip Log 2.2.3</p>`}
+  `<div class="card"><h2>${T('lang')}</h2><div class="seg">${langs()}</div></div><div class="card"><h2>${T('me')}</h2><p>${esc(S.me.name)} · ${roleT(S.me.role)}</p><div class="row"><button class="btn" data-a="pw">${T('chPw')}</button><button class="btn d" data-a="out">${T('logout')}</button></div></div><p class="mut" style="text-align:center">AB Trip Log 2.3.0</p>`}
 /* ===== isian trip ===== */
+const PICK={voucher:['Kanlian','GAC','Inchcape'],kind:['2MB','Follow']};
 const opt=(v,t,s)=>`<option value="${v}"${v===s?' selected':''}>${t}</option>`;
 function timeSel(id,t){const h=t?t.slice(0,2):'',m=t?t.slice(3):'',ms=[...Array(12)].map((_,i)=>pad(i*5));if(m&&!ms.includes(m))ms.push(m);
   return`<div class="tm" id="${id}"><select class="in" aria-label="hour">${opt('','--',h)}${[...Array(24)].map((_,i)=>opt(pad(i),pad(i),h)).join('')}</select><select class="in" aria-label="minute">${ms.sort().map(x=>opt(x,x,m||'00')).join('')}</select></div>`}
@@ -292,15 +294,19 @@ function tripForm(t){const nw=!t,all=trips(),mine=isC()?all:[],lastT=mine.sort((
   <div class="f"><span>${T('month')}</span><b id="tMon">${FULL(t.date)}</b></div>
   <label class="f"><span>${T('date')} <i>*</i></span><input class="in" type="date" id="tD" max="${today()}" value="${t.date}" required></label>
   ${fld('tV','vessel',t.vessel,80,'dV')}<div class="two">${fld('tB','boat',t.boat,30,'dB')}${fld('tS','supplier',t.supplier,60,'dS',1)}</div>
+  <div class="two">${fld('tF','from',t.from||'',60,'dP',1)}${fld('tT','to',t.to||'',60,'dP',1)}</div>
+  ${Object.keys(PICK).map(k=>`<div class="f"><span>${T(k)}</span><div class="seg" role="group" aria-label="${T(k)}" data-pick="${k}">${PICK[k].map(x=>`<button type="button" value="${x}">${x}</button>`).join('')}</div></div>`).join('')}
   <div id="otBox"><div class="two"><div class="f"><span>${T('start')}</span>${timeSel('tA',t.start)}</div><div class="f"><span>${T('end')}</span>${timeSel('tE',t.end)}</div></div><div class="mut" id="otSum" style="margin:-4px 0 12px"></div></div>
   ${isA()?`<label class="sw"><input type="checkbox" id="tM" ${t.manual?'checked':''}>${T('manual')}</label><label class="f ${t.manual?'':'hidden'}" id="mBox"><span>$</span><input class="in" id="tP" inputmode="decimal" maxlength="9" value="${esc(t.manual?t.amount:'')}"></label>`:''}
-  <div class="err" id="tErr" role="alert"></div><div class="foot"><button type="button" class="btn" data-a="close">${T('cancel')}</button><button class="btn p" id="tGo">${T('save')}</button></div>${dl('dV',S.sug.vessels)}${dl('dB',S.sug.boats.map(b=>b[0]))}${dl('dS',S.sug.suppliers)}</form>`);
+  <div class="err" id="tErr" role="alert"></div><div class="foot"><button type="button" class="btn" data-a="close">${T('cancel')}</button><button class="btn p" id="tGo">${T('save')}</button></div>${dl('dV',S.sug.vessels)}${dl('dB',S.sug.boats.map(b=>b[0]))}${dl('dS',S.sug.suppliers)}${dl('dP',S.sug.places||[])}</form>`);
+  // satu pilihan per baris; ketuk lagi untuk mengosongkan
+  const pk={voucher:t.voucher||'',kind:t.kind||''};document.querySelectorAll('#fTrip [data-pick]').forEach(g=>{const k=g.dataset.pick,show=()=>[...g.children].forEach(b=>{const y=b.value===pk[k];b.className=y?'on':'';b.setAttribute('aria-pressed',y)});show();g.onclick=e=>{const b=e.target.closest('button');if(b){pk[k]=pk[k]===b.value?'':b.value;show()}}});
   const calc=()=>{const o={start:timeVal('tA'),end:timeVal('tE')},h=hours(o);$('otSum').textContent=h?T('ot')+': '+T('hrs',hn(h))+(S.rate?' · $ '+(h*S.rate).toFixed(2):''):T('otHint')};calc();
   $('otBox').onchange=calc;if($('tM'))$('tM').onchange=()=>$('mBox').classList.toggle('hidden',!$('tM').checked);
   $('tD').oninput=()=>{if($('tD').value)$('tMon').textContent=FULL($('tD').value)};
   let auto=nw?$('tS').value:null; // supplier mengikuti boat yang dipilih, kecuali sudah diketik sendiri
   $('tB').oninput=()=>{const b=S.sug.boats.find(x=>norm(x[0])===norm($('tB').value));if(b&&b[1]&&(!$('tS').value||$('tS').value===auto))$('tS').value=auto=b[1]};
-  $('fTrip').onsubmit=async e=>{e.preventDefault();const g=$('tGo');if(g.disabled)return;const v=id=>$(id).value.trim().replace(/\s+/g,' '),n={id:t.id,uid:isA()?$('tU').value:S.me.id,date:$('tD').value,vessel:v('tV'),supplier:v('tS'),boat:v('tB'),start:timeVal('tA'),end:timeVal('tE')};
+  $('fTrip').onsubmit=async e=>{e.preventDefault();const g=$('tGo');if(g.disabled)return;const v=id=>$(id).value.trim().replace(/\s+/g,' '),n={id:t.id,uid:isA()?$('tU').value:S.me.id,date:$('tD').value,vessel:v('tV'),supplier:v('tS'),boat:v('tB'),from:v('tF'),to:v('tT'),...pk,start:timeVal('tA'),end:timeVal('tE')};
     const er=m=>{$('tErr').textContent=T(m)};if(!n.uid||!n.date||!n.vessel||!n.boat)return er('e_input');if(!n.start!==!n.end)return er('e_time');if(n.date>today())return er('e_future');if(n.start&&n.start===n.end)return er('e_same');
     if(isA()&&$('tM').checked){n.manual=true;n.amount=v('tP')}
     if(trips().some(x=>x.id!==n.id&&key(x)===n.uid&&x.date===n.date&&norm(x.vessel)===norm(n.vessel)&&norm(x.boat)===norm(n.boat))&&!confirm(T('dupQ')))return;
