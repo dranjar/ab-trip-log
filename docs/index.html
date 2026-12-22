@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-i86MPbjKXsuHhsPF1Hie9owrR1xK/1Vds/faVbCGsYo=' 'sha256-hiFrx551dnkDx744lDBHzwO+izb46Z8Bt2ar2d3X0iQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-8YpnDHE9NBISFZbvSedUQBgn0EAMPY1yTgETSFZlN5U=' 'sha256-hiFrx551dnkDx744lDBHzwO+izb46Z8Bt2ar2d3X0iQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#050913">
@@ -100,6 +100,7 @@ nav button.on{color:var(--pri);background:rgba(0,224,255,.1)}
   <div class="err" id="lgErr" role="alert"></div>
   <button class="btn p w" id="lgGo" data-t="signIn"></button>
   <div class="seg" style="margin-top:22px" data-langs></div>
+  <button type="button" class="btn w hidden" id="bOldDoc" data-a="doc" style="margin-top:12px"></button>
 </form></section>
 
 <div id="app" class="hidden">
@@ -155,7 +156,7 @@ rate:['Tarif lembur per jam ($)','Overtime rate per hour ($)','ওভারট�
 recalc:['Hitung ulang {0}','Recalculate {0}','{0} আবার হিসাব'],recalcQ:['Hitung ulang semua $ bulan {0} dengan tarif sekarang? $ yang diisi sendiri tidak berubah.','Recalculate every $ of {0} with the current rate? Amounts entered by hand stay.','{0} এর সব $ বর্তমান রেটে হিসাব করবেন?'],lang:['Bahasa','Language','ভাষা'],
 setPw:['Ganti password admin dulu. Sekarang Anda masuk memakai kode pemulihan.','Set an admin password in Accounts first. You are signed in with the recovery code.','প্রথমে অ্যাকাউন্ট মেনুতে অ্যাডমিন পাসওয়ার্ড দিন।'],
 oldT:['Catatan lama di HP ini','Old records on this phone','এই ফোনের পুরোনো রেকর্ড'],oldN:['Ada {0} trip dari versi offline yang namanya berbeda dari akun Anda dan belum dikirim. Catatan lama tidak dihapus.','{0} trip(s) from the offline version carry a different name and were not sent. The old records are not deleted.','অফলাইন ভার্সনের {0}টি ট্রিপে অন্য নাম আছে, পাঠানো হয়নি। পুরোনো রেকর্ড মুছবে না।'],oldGo:['Kirim ke akun saya','Send to my account','আমার অ্যাকাউন্টে পাঠান'],
-oldQ:['Di HP ini ada {0} trip lama atas nama "{1}". Apakah itu milik Anda ({2}) dan boleh dikirim ke akun ini?','This phone has {0} old trip(s) under the name "{1}". Are they yours ({2}), to be sent to this account?','এই ফোনে "{1}" নামে {0}টি পুরোনো ট্রিপ আছে। এগুলো কি আপনার ({2})? এই অ্যাকাউন্টে পাঠাবেন?'],oldTm:['Jam untuk {0} trip lama sudah dimasukkan','Times added to {0} old trip(s)','{0}টি পুরোনো ট্রিপে সময় যোগ হয়েছে'],oldSend:['Mengirim {0} trip lama dari HP ini…','Sending {0} old trip(s) from this phone…','{0}টি পুরোনো ট্রিপ পাঠানো হচ্ছে…'],oldDone:['{0} trip lama sudah tersimpan online','{0} old trip(s) are now online','{0}টি পুরোনো ট্রিপ অনলাইনে সংরক্ষিত'],
+oldQ:['Di HP ini ada {0} trip lama atas nama "{1}". Apakah itu milik Anda ({2}) dan boleh dikirim ke akun ini?','This phone has {0} old trip(s) under the name "{1}". Are they yours ({2}), to be sent to this account?','এই ফোনে "{1}" নামে {0}টি পুরোনো ট্রিপ আছে। এগুলো কি আপনার ({2})? এই অ্যাকাউন্টে পাঠাবেন?'],docBtn:['Simpan {0} catatan lama ke Word','Save {0} old record(s) to Word','{0}টি পুরোনো রেকর্ড Word-এ সংরক্ষণ'],docSaved:['{0} catatan lama tersimpan di Documents/AB Trip Log','{0} old record(s) saved in Documents/AB Trip Log','{0}টি রেকর্ড Documents/AB Trip Log-এ সংরক্ষিত'],docShare:['File Word berisi {0} catatan lama sudah dibuat','Word file with {0} old record(s) created','{0}টি রেকর্ডের Word ফাইল তৈরি হয়েছে'],e_doc:['File Word gagal dibuat.','Could not create the Word file.','Word ফাইল তৈরি করা যায়নি।'],oldTm:['Jam untuk {0} trip lama sudah dimasukkan','Times added to {0} old trip(s)','{0}টি পুরোনো ট্রিপে সময় যোগ হয়েছে'],oldSend:['Mengirim {0} trip lama dari HP ini…','Sending {0} old trip(s) from this phone…','{0}টি পুরোনো ট্রিপ পাঠানো হচ্ছে…'],oldDone:['{0} trip lama sudah tersimpan online','{0} old trip(s) are now online','{0}টি পুরোনো ট্রিপ অনলাইনে সংরক্ষিত'],
 sOk:['Tersinkron','Up to date','হালনাগাদ'],sBusy:['Mengirim…','Syncing…','সিঙ্ক হচ্ছে…'],sOff:['Offline','Offline','অফলাইন'],sPend:['{0} belum terkirim','{0} not sent','{0}টি বাকি'],
 e_net:['Tidak ada koneksi internet. Coba lagi.','No internet connection. Try again.','ইন্টারনেট নেই। আবার চেষ্টা করুন।'],e_login:['Username atau password salah.','Wrong username or password.','ইউজারনেম বা পাসওয়ার্ড ভুল।'],e_locked:['Terlalu banyak percobaan. Tunggu 10 menit.','Too many attempts. Wait 10 minutes.','অনেকবার চেষ্টা হয়েছে। ১০ মিনিট অপেক্ষা করুন।'],
 e_token:['Sesi berakhir. Silakan masuk lagi.','Session ended. Please sign in again.','সেশন শেষ। আবার লগইন করুন।'],e_idle:['Keluar otomatis karena lama tidak dipakai.','Signed out after a long time without use.','দীর্ঘ সময় ব্যবহার না হওয়ায় লগ আউট।'],e_busy:['Server sedang sibuk. Coba lagi.','The server is busy. Try again.','সার্ভার ব্যস্ত। আবার চেষ্টা করুন।'],e_server:['Server bermasalah. Coba lagi sebentar.','Server problem. Try again shortly.','সার্ভার সমস্যা। একটু পরে চেষ্টা করুন।'],e_notready:['Server belum diaktifkan.','The server is not activated yet.','সার্ভার চালু হয়নি।'],
@@ -176,7 +177,7 @@ const t12=t=>t?(+t.slice(0,2)%12||12)+t.slice(2)+(+t.slice(0,2)<12?' AM':' PM'):
 const mins=t=>+t.slice(0,2)*60+ +t.slice(3),hours=t=>t.start&&t.end?((mins(t.end)-mins(t.start)+1440)%1440)/60:0,hn=h=>String(Math.round(h*100)/100);
 const norm=s=>String(s??'').trim().replace(/\s+/g,' ').toLowerCase(),uid=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join('');
 /* ===== keadaan ===== */
-let S=null,box=[],month=today().slice(0,7),page='trips',view=null,state='',last=0,busy=null;
+let oldAll=0,S=null,box=[],month=today().slice(0,7),page='trips',view=null,state='',last=0,busy=null;
 const native=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()),NP=native?Capacitor.Plugins:{};
 const isA=()=>S&&S.me.role==='admin',isC=()=>S&&S.me.role==='crew';
 const roleT=r=>T(r==='admin'?'rAdmin':r==='office'?'rOffice':'rCrew');
@@ -226,6 +227,7 @@ const sum=l=>l.reduce((a,t)=>a+(+t.amount||0),0);
 const hit=(t,q)=>{const h=norm([t.vessel,t.supplier,t.boat,isC()?'':t.name,t.date,dmy(t.date),dtxt(t.date)].join(' '));return norm(q).split(' ').every(w=>h.includes(w))};
 /* ===== tampilan ===== */
 function statics(){document.documentElement.lang=LN[li];document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=T(e.dataset.ph));document.querySelectorAll('[data-al]').forEach(e=>e.setAttribute('aria-label',T(e.dataset.al)));
+  if(oldAll)$('bOldDoc').textContent=T('docBtn',oldAll);
   document.querySelectorAll('[data-langs]').forEach(e=>e.innerHTML=langs())}
 const langs=()=>['Indonesia','English','বাংলা'].map((n,i)=>`<button type="button" data-a="lang" data-id="${i}" class="${i===li?'on':''}" aria-pressed="${i===li}">${n}</button>`).join('');
 const IC={trips:'<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',form:'<path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5a6 6 0 0 1 3.5 5.5"/>',settings:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'};
@@ -272,7 +274,8 @@ let oldN=0;
 function rSet(){if($('pSet').contains(document.activeElement)&&document.activeElement.id==='rate')return;
   $('pSet').innerHTML=(oldN&&isC()?`<div class="card warnb"><h2>${T('oldT')}</h2><p>${T('oldN',oldN)}</p><button class="btn p" data-a="old">${T('oldGo')}</button></div>`:'')+
   (isA()?`<form class="card" id="fRate"><h2>${T('rate')}</h2><div class="row"><input class="in g" id="rate" inputmode="decimal" maxlength="9" value="${S.rate||''}" aria-label="${T('rate')}"><button class="btn p">${T('save')}</button></div><p class="mut">${T('rateNote')}</p><button type="button" class="btn s" data-a="recalc" ${S.rate?'':'disabled'}>${T('recalc',mtxt(month))}</button></form>`:'')+
-  `<div class="card"><h2>${T('lang')}</h2><div class="seg">${langs()}</div></div><div class="card"><h2>${T('me')}</h2><p>${esc(S.me.name)} · ${roleT(S.me.role)}</p><div class="row"><button class="btn" data-a="pw">${T('chPw')}</button><button class="btn d" data-a="out">${T('logout')}</button></div></div><p class="mut" style="text-align:center">AB Trip Log 2.2.1</p>`}
+  (oldAll?`<div class="card"><h2>${T('oldT')}</h2><button class="btn" data-a="doc">${T('docBtn',oldAll)}</button></div>`:'')+
+  `<div class="card"><h2>${T('lang')}</h2><div class="seg">${langs()}</div></div><div class="card"><h2>${T('me')}</h2><p>${esc(S.me.name)} · ${roleT(S.me.role)}</p><div class="row"><button class="btn" data-a="pw">${T('chPw')}</button><button class="btn d" data-a="out">${T('logout')}</button></div></div><p class="mut" style="text-align:center">AB Trip Log 2.2.2</p>`}
 /* ===== isian trip ===== */
 const opt=(v,t,s)=>`<option value="${v}"${v===s?' selected':''}>${t}</option>`;
 function timeSel(id,t){const h=t?String(+t.slice(0,2)%12||12):'',m=t?t.slice(3):'',a=t?(+t.slice(0,2)<12?'AM':'PM'):'PM',ms=[...Array(12)].map((_,i)=>pad(i*5));if(m&&!ms.includes(m))ms.push(m);
@@ -341,6 +344,26 @@ async function oldSync(force){const s=S;if(!isC())return;let l;try{l=await oldTr
   put('abtl.oldsent',JSON.stringify([...done,...send.map(t=>String(t.id))]));put('abtl.oldtime',JSON.stringify([...tmDone,...send.concat(fills).map(t=>String(t.id))]));head();render();if(!ops.length)return;toast(nNew?T('oldSend',nNew):T('oldTm',fills.length));
   while(S===s&&box.length){const n=box.length,r=await sync();if(!r.ok||box.length>=n)break}
   if(S===s&&!box.length)toast(nNew?T('oldDone',nNew):T('oldTm',fills.length))}
+/* ===== catatan lama -> file Word (.docx), bisa dipakai tanpa login ===== */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return b=>{let c=~0;for(const x of b)c=t[(c^x)&255]^(c>>>8);return~c>>>0}})();
+function zip(files){const te=new TextEncoder(),parts=[],cen=[];let off=0,cs=0;for(const[n,txt]of files){const nb=te.encode(n),d=te.encode(txt),h=(sig,extra)=>{const b=new Uint8Array((extra?46:30)+nb.length),v=new DataView(b.buffer);let p=0;const w=(x,k)=>{k===4?v.setUint32(p,x,true):v.setUint16(p,x,true);p+=k};
+    w(sig,4);if(extra)w(20,2);w(20,2);w(0x800,2);w(0,2);w(0,2);w(0x5C21,2);w(CRC(d),4);w(d.length,4);w(d.length,4);w(nb.length,2);w(0,2);if(extra){w(0,2);w(0,2);w(0,2);w(0,4);w(off,4)}b.set(nb,p);return b};
+    const c=h(0x02014b50,true),l=h(0x04034b50,false);cen.push(c);cs+=c.length;parts.push(l,d);off+=l.length+d.length}
+  const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,cen.length,true);e.setUint16(10,cen.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);return new Blob([...parts,...cen,e.buffer],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
+function docx(l){const x=s=>String(s??'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g,'').replace(/\s+/g,' ').trim().replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),run=(s,b,z)=>`<w:r><w:rPr>${b?'<w:b/>':''}<w:sz w:val="${z}"/></w:rPr><w:t xml:space="preserve">${x(s)}</w:t></w:r>`,para=(s,b,z)=>`<w:p><w:pPr><w:spacing w:before="20" w:after="20"/></w:pPr>${run(s,b,z)}</w:p>`;
+  const W=[600,1350,2000,2900,1700,1500,1500,1200,1200,1448],row=(c,h)=>`<w:tr><w:trPr><w:cantSplit/>${h?'<w:tblHeader/>':''}</w:trPr>${c.map((v,i)=>`<w:tc><w:tcPr><w:tcW w:w="${W[i]}" w:type="dxa"/>${h?'<w:shd w:val="clear" w:color="auto" w:fill="D9E8F5"/>':''}</w:tcPr>${para(v,h,19)}</w:tc>`).join('')}</w:tr>`,bd=['top','left','bottom','right','insideH','insideV'].map(k=>`<w:${k} w:val="single" w:sz="4" w:space="0" w:color="444444"/>`).join('');
+  l=l.slice().sort((a,b)=>(String(a.date)+(a.depart||'')).localeCompare(String(b.date)+(b.depart||'')));const tm=v=>hm(v)?t12(v):v||'';
+  const body=para('AB TRIP LOG - OLD RECORDS',1,30)+para(`Total trips: ${l.length}     Saved: ${dmy(today())}`,0,20)+`<w:tbl><w:tblPr><w:tblW w:w="${W.reduce((a,b)=>a+b)}" w:type="dxa"/><w:tblBorders>${bd}</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${W.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${row(['No.','Date','Name','Vessel Name','Boat No.','From','To','Time Start','Time Ends','Remark'],1)}${l.map((t,i)=>row([i+1,/^\d{4}-\d\d-\d\d$/.test(t.date)?dmy(t.date):t.date,t.abName,t.vessel,t.boat,t.from,t.to,tm(t.depart),tm(t.ret),t.remark])).join('')}</w:tbl>`+para('',0,20);
+  const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',O='http://schemas.openxmlformats.org/';
+  return zip([['[Content_Types].xml',X+`<Types xmlns="${O}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`],
+    ['_rels/.rels',X+`<Relationships xmlns="${O}package/2006/relationships"><Relationship Id="rId1" Type="${O}officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`],
+    ['word/document.xml',X+`<w:document xmlns:w="${O}wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720" w:header="400" w:footer="400" w:gutter="0"/></w:sectPr></w:body></w:document>`]])}
+async function saveOldDoc(){let l;try{l=await oldTrips()}catch(e){return toast(T('e_server'),1)}if(!l.length)return;const b=docx(l),name='AB-Trip-Log-data-lama_'+today()+'.docx';
+  if(!native){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000);return}
+  const data=await new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.onerror=()=>j(f.error);f.readAsDataURL(b)});
+  try{const r=await NP.Filesystem.writeFile({path:name,data,directory:'CACHE'});let kept=true;try{await NP.Filesystem.writeFile({path:'AB Trip Log/'+name,data,directory:'DOCUMENTS',recursive:true})}catch(e){kept=false}
+    await NP.Share.share({title:name,files:[r.uri]}).catch(()=>{});toast(kept?T('docSaved',l.length):T('docShare',l.length))}catch(e){toast(T('e_doc'),1)}}
+oldTrips().then(l=>{oldAll=l.length;$('bOldDoc').textContent=T('docBtn',oldAll);$('bOldDoc').classList.toggle('hidden',!oldAll);if(S&&page==='settings')render()}).catch(()=>{});
 /* ===== tombol ===== */
 const byId=id=>trips().find(t=>t.id===id),uById=id=>(S.users||[]).find(u=>u.id===id);
 const A={lang:i=>{li=+i;put('abtl.lang',LN[li]);statics();head();render()},go,close:closeM,out:()=>$('bOut').click(),
@@ -348,7 +371,7 @@ const A={lang:i=>{li=+i;put('abtl.lang',LN[li]);statics();head();render()},go,cl
   edit:i=>{const t=byId(i);if(t)tripForm(t)},del:i=>{const t=byId(i);if(t&&confirm(T('delQ',t.vessel+' '+dmy(t.date),t.name)))act({type:'del',id:i},T('deleted'))},unlock:i=>act({type:'unlock',id:i},T('unlocked')),
   view:i=>{view=view===i?null:i;rForm();if(view)$('fView').scrollIntoView()},print:i=>printCrew([i],true),pall:()=>printCrew(crews().filter(c=>norm(c[1]).includes(norm($('qf').value))).map(c=>c[0])),pblank:()=>doPrint(claim('',month,[]),'Claim Form '+month),
   uedit:i=>{const u=uById(i);if(u)userForm(u)},uact:i=>{const u=uById(i);if(u)act({type:'uactive',id:i,active:!u.active},T('saved'))},udel:i=>{const u=uById(i);if(u&&confirm(T('udelQ',u.name)))act({type:'udel',id:i},T('deleted'))},
-  pw:pwForm,old:()=>oldSync(true),recalc:()=>{if(confirm(T('recalcQ',mtxt(month))))act({type:'recalc',month},T('saved'))}};
+  doc:saveOldDoc,pw:pwForm,old:()=>oldSync(true),recalc:()=>{if(confirm(T('recalcQ',mtxt(month))))act({type:'recalc',month},T('saved'))}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.id)});
 document.addEventListener('submit',e=>{if(e.target.id==='fRate'){e.preventDefault();const v=$('rate').value;document.activeElement.blur();act({type:'rate',rate:v},T('saved'))}});
 $('fab').onclick=()=>$('fab').dataset.k==='addUser'?userForm():tripForm();
