@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ux3hyTU8rlmrl53Ozb3Le1sc0GHmj4ee4xEzRAqenak=' 'sha256-hiFrx551dnkDx744lDBHzwO+izb46Z8Bt2ar2d3X0iQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-+WB8qErxVZQJwCNJxTcY1dP6/0fGY1O9CsQSnyegNsE=' 'sha256-hiFrx551dnkDx744lDBHzwO+izb46Z8Bt2ar2d3X0iQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#050913">
@@ -47,7 +47,7 @@ nav button.on{color:var(--pri);background:rgba(0,224,255,.1)}
 .card h2{margin:0 0 10px;font-size:16px}
 .bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.bar>*{flex:1 1 220px}
 .mon{display:flex;align-items:center;border:1px solid var(--line2);border-radius:14px;background:rgba(8,14,28,.8);min-height:50px}.mon b{flex:1;text-align:center}.mon button{width:50px;height:48px;border:0;background:none;font-size:22px;color:var(--pri)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}.stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;min-width:0}.stats b{display:block;font:700 22px var(--mono);color:var(--pri);overflow:hidden;text-overflow:ellipsis}.stats span{font-size:12.5px;color:var(--mut)}
+.stats{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin-bottom:12px}.stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;min-width:0}.stats b{display:block;font:700 22px var(--mono);color:var(--pri);overflow:hidden;text-overflow:ellipsis}.stats span{font-size:12.5px;color:var(--mut)}
 .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
 .trip{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px}
 .trip .top{display:flex;gap:10px;align-items:center}.trip .no{flex:none;min-width:32px;text-align:center;font:800 13px var(--mono);background:var(--grad);color:#041018;border-radius:9px;padding:4px 7px}
@@ -203,7 +203,7 @@ async function run(ops){const s=S;if(!s)return{ok:false,err:'token'};
 async function act(ops,msg){ops=[].concat(ops).map(o=>({op:uid(),...o}));const r=await sync(ops);if(!r.ok||r.err){if(S)toast(T('e_'+(r.err||'server')),1);return false}toast(msg);return true}
 /* ===== masuk & keluar ===== */
 const from0=()=>addM(today().slice(0,7),-12)+'-01';
-function begin(token,me,keep){const c=keep&&jget('abtl.cache.'+me.id)||{};S={token,me,keep,trips:c.trips||[],sug:c.sug||{vessels:[],boats:[],suppliers:[]},rate:c.rate||0,users:c.users||null,crew:c.crew||null,from:from0()};box=jget('abtl.box.'+me.id)||[];
+function begin(token,me,keep){const c=keep&&jget('abtl.cache.'+me.id)||{};if(me.role==='crew'){c.rate=0;(c.trips||[]).forEach(t=>{t.amount='';t.manual=false})}S={token,me,keep,trips:c.trips||[],sug:c.sug||{vessels:[],boats:[],suppliers:[]},rate:c.rate||0,users:c.users||null,crew:c.crew||null,from:from0()};box=jget('abtl.box.'+me.id)||[];
   month=today().slice(0,7);view=me.role==='crew'?me.id:null;page='trips';for(const i of['q','qf','qu'])$(i).value='';$('selCrew').value='';saveSess();$('login').classList.add('hidden');$('app').classList.remove('hidden');touch();state='';head();go('trips');oldN=0;sync()}
 function lock(msg){if(S)put('abtl.cache.'+S.me.id,null);S=null;box=[];put('abtl.sess',null);put('abtl.sess',null,sessionStorage);closeM();$('print').innerHTML='';for(const i of['list','fList','fView','uList','pSet','notes','stats'])$(i).innerHTML='';$('app').classList.add('hidden');$('login').classList.remove('hidden');$('lgPass').value='';$('lgErr').textContent=msg||''}
 $('fLogin').onsubmit=async e=>{e.preventDefault();const b=$('lgGo');if(b.disabled)return;b.disabled=true;b.textContent=T('signing');$('lgErr').textContent='';
@@ -241,7 +241,7 @@ function render(){if(!S)return;const tabs=['trips','form'].concat(isA()?['users'
   ({trips:rTrips,form:rForm,users:rUsers,settings:rSet})[page]()}
 function rTrips(){const sel=$('selCrew'),cv=sel.value;sel.classList.toggle('hidden',isC());if(!isC()){sel.innerHTML=`<option value="">${T('allCrew')}</option>`+crews().map(c=>`<option value="${esc(c[0])}">${esc(c[1])}</option>`).join('');sel.value=cv;if(sel.selectedIndex<0)sel.value=''}
   const q=$('q').value,k=isC()?'':sel.value,all=trips(),no=nums(all);let l=all.filter(t=>(!k||key(t)===k)&&(q.trim()?hit(t,q):t.date.slice(0,7)===month));
-  $('stats').innerHTML=[[l.length,'totTrips'],[hn(l.reduce((a,t)=>a+hours(t),0)),'totHours'],[sum(l).toFixed(2),'totPay']].map(x=>`<div><b>${x[0]}</b><span>${T(x[1])}</span></div>`).join('');
+  $('stats').innerHTML=[[l.length,'totTrips'],[hn(l.reduce((a,t)=>a+hours(t),0)),'totHours'],...(isC()?[]:[[sum(l).toFixed(2),'totPay']])].map(x=>`<div><b>${x[0]}</b><span>${T(x[1])}</span></div>`).join('');
   l=l.reverse();const more=l.length>300;$('list').innerHTML=(q.trim()&&l.length?`<div class="mut" style="grid-column:1/-1">${T('found')}${more?' (300 / '+l.length+')':''}</div>`:'')+(l.slice(0,300).map(t=>card(t,no[t.id])).join('')||`<div class="empty">${T(q.trim()?'noFind':'noTrips')}</div>`)}
 function card(t,n){const can=isA()||(isC()&&!t.pend&&t.edits<1),h=hours(t);
   return`<article class="trip"><div class="top"><span class="no">${n}</span><b>${esc(t.vessel)}</b></div>${isC()?'':`<div><span class="tag c">${esc(t.name)}</span></div>`}
@@ -275,7 +275,7 @@ function rSet(){if($('pSet').contains(document.activeElement)&&document.activeEl
   $('pSet').innerHTML=(oldN&&isC()?`<div class="card warnb"><h2>${T('oldT')}</h2><p>${T('oldN',oldN)}</p><button class="btn p" data-a="old">${T('oldGo')}</button></div>`:'')+
   (isA()?`<form class="card" id="fRate"><h2>${T('rate')}</h2><div class="row"><input class="in g" id="rate" inputmode="decimal" maxlength="9" value="${S.rate||''}" aria-label="${T('rate')}"><button class="btn p">${T('save')}</button></div><p class="mut">${T('rateNote')}</p><button type="button" class="btn s" data-a="recalc" ${S.rate?'':'disabled'}>${T('recalc',mtxt(month))}</button></form>`:'')+
   (oldAll?`<div class="card"><h2>${T('oldT')}</h2><button class="btn" data-a="doc">${T('docBtn',oldAll)}</button></div>`:'')+
-  `<div class="card"><h2>${T('lang')}</h2><div class="seg">${langs()}</div></div><div class="card"><h2>${T('me')}</h2><p>${esc(S.me.name)} · ${roleT(S.me.role)}</p><div class="row"><button class="btn" data-a="pw">${T('chPw')}</button><button class="btn d" data-a="out">${T('logout')}</button></div></div><p class="mut" style="text-align:center">AB Trip Log 2.3.0</p>`}
+  `<div class="card"><h2>${T('lang')}</h2><div class="seg">${langs()}</div></div><div class="card"><h2>${T('me')}</h2><p>${esc(S.me.name)} · ${roleT(S.me.role)}</p><div class="row"><button class="btn" data-a="pw">${T('chPw')}</button><button class="btn d" data-a="out">${T('logout')}</button></div></div><p class="mut" style="text-align:center">AB Trip Log 2.3.1</p>`}
 /* ===== isian trip ===== */
 const PICK={voucher:['Kanlian','GAC','Inchcape'],kind:['2MB','Follow']};
 const opt=(v,t,s)=>`<option value="${v}"${v===s?' selected':''}>${t}</option>`;
